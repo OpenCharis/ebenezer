@@ -2,7 +2,7 @@
 
 # Ebenezer · Diario de oración de Charis
 
-[**Abrir Ebenezer**](https://opencharis.github.io/ebenezer/#/es) · [Privacidad](PRIVACIDAD.md) · [Informar de un problema](https://github.com/OpenCharis/ebenezer/issues/new)
+[**Abrir Ebenezer**](https://opencharis.github.io/ebenezer/#/es) · [Descargar APK](https://github.com/OpenCharis/ebenezer/releases/download/v0.3.4/Ebenezer-0.3.4.apk) · [Privacidad](PRIVACIDAD.md) · [Informar de un problema](https://github.com/OpenCharis/ebenezer/issues/new)
 
 «Oraré por ti.» Lo decimos de corazón y luego se nos olvida. Ebenezer te muestra cada día a tres personas de tu lista, empezando por las que llevan más tiempo esperando. Ora, toca «He orado» y, si quieres, apunta una línea. Meses después, la app te enseña aquella nota junto a la última.
 
@@ -10,7 +10,7 @@ No cuenta oraciones ni días seguidos, no te riñe si faltas y no decide si una 
 
 ![La pantalla «Hoy» en un ordenador: el menú a la izquierda, tres tarjetas altas de color y el botón «Orar ahora» junto al título.](docs/previews/computer-es.png)
 
-**Es una beta.** Lo que escribes se guarda solo en tu navegador, así que guarda una copia de vez en cuando desde «Ajustes». Falta probarla más en móviles reales. Si abres una incidencia, no escribas nombres ni motivos de oración: la puede leer cualquiera.
+**Es una beta.** Lo que escribes se guarda solo en la app o en el navegador que uses, así que guarda una copia de vez en cuando desde «Ajustes». Falta probarla más en móviles reales. Si abres una incidencia, no escribas nombres ni motivos de oración: la puede leer cualquiera.
 
 ## En el móvil
 
@@ -20,7 +20,19 @@ No cuenta oraciones ni días seguidos, no te riñe si faltas y no decide si una 
 
 Las personas de las imágenes son inventadas.
 
-Después de abrirla una vez funciona sin internet. Para instalarla en un iPhone o iPad, ábrela en Safari, toca «Compartir» y «Añadir a pantalla de inicio». En Android y en el ordenador, usa «Instalar» en el menú del navegador. Todavía no hay una app de Android para descargar.
+## Instalar
+
+**Web.** Después de abrirla una vez funciona sin internet. Para instalarla en un iPhone o iPad, ábrela en Safari, toca «Compartir» y «Añadir a pantalla de inicio». En Android y en el ordenador, usa «Instalar» en el menú del navegador.
+
+**App de Android.** Descarga [Ebenezer-0.3.4.apk](https://github.com/OpenCharis/ebenezer/releases/download/v0.3.4/Ebenezer-0.3.4.apk) y ábrelo en un teléfono con Android 8 o posterior. Android avisará de que no viene de una tienda y pedirá permiso para instalarlo. Después puedes retirar ese permiso. La app no tiene permiso de internet.
+
+La app y la web guardan las notas por separado. Para pasarlas de una a otra, guarda una copia en «Ajustes» y restáurala en la otra.
+
+Puedes comprobar la descarga con las [sumas SHA-256](https://github.com/OpenCharis/ebenezer/releases/download/v0.3.4/SHA256SUMS). Esta es la huella del certificado, que `apksigner verify --print-certs` muestra sobre el APK:
+
+```text
+1a887f1deb9df0ddb750358d8a6f61c3438c33d7b023aed487354aac9891c610
+```
 
 ## Desarrollo
 

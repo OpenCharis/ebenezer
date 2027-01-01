@@ -2,25 +2,37 @@
 
 # Ebenezer · Prayer journal by Charis
 
-[**Open Ebenezer**](https://opencharis.github.io/ebenezer/#/en) · [Privacy](PRIVACIDAD.en.md) · [Report a problem](https://github.com/OpenCharis/ebenezer/issues/new)
+[**Open Ebenezer**](https://opencharis.github.io/ebenezer/#/en) · [Download APK](https://github.com/OpenCharis/ebenezer/releases/download/v0.3.4/Ebenezer-0.3.4.apk) · [Privacy](PRIVACIDAD.en.md) · [Report a problem](https://github.com/OpenCharis/ebenezer/issues/new)
 
 “I’ll pray for you.” We mean it, and then we forget. Ebenezer shows you three people from your list each day, starting with those who have waited longest. Pray, tap “I prayed” and, if you like, write a line. Months later, the app shows you that note next to the latest one.
 
 It does not count prayers or days in a row, does not scold you if you miss one and does not decide whether a prayer was answered. It is free, with no ads and no account, in Spanish and English.
 
-![The “Today” screen on a computer: the menu on the left, three tall coloured cards and the “Pray now” button beside the title.](docs/previews/computer-en.png)
+![The “Today” screen on a computer: the menu on the left, three tall colored cards and the “Pray now” button beside the title.](docs/previews/computer-en.png)
 
-**This is a beta.** What you write is saved only in your browser, so save a backup now and then from “Settings”. It still needs more testing on real phones. If you open an issue, do not write names or prayer requests: anyone can read it.
+**This is a beta.** What you write is saved only in the app or browser you use, so save a backup now and then from “Settings”. It still needs more testing on real phones. If you open an issue, do not write names or prayer requests: anyone can read it.
 
 ## On a phone
 
 | Today | One person | Pray now | Memories |
 | --- | --- | --- | --- |
-| ![“Today” screen with the question “Who are you praying for today?” and three coloured cards.](docs/previews/today-en.png) | ![Marta’s page, in yellow, with the “I prayed” button and her notes from the last few months.](docs/previews/person-en.png) | ![“Pray now” in full screen, with Marta’s name and her latest notes.](docs/previews/pray-en.png) | ![“Memories” with a note from months ago and the latest one about the same person.](docs/previews/memories-en.png) |
+| ![“Today” screen with the question “Who are you praying for today?” and three colored cards.](docs/previews/today-en.png) | ![Marta’s page, in yellow, with the “I prayed” button and her notes from the last few months.](docs/previews/person-en.png) | ![“Pray now” in full screen, with Marta’s name and her latest notes.](docs/previews/pray-en.png) | ![“Memories” with a note from months ago and the latest one about the same person.](docs/previews/memories-en.png) |
 
 The people in the pictures are made up.
 
-After opening it once, it works offline. To install it on an iPhone or iPad, open it in Safari, tap “Share” and “Add to Home Screen”. On Android and on a computer, use “Install” in the browser menu. There is no Android app to download yet.
+## Install
+
+**Web.** After opening it once, it works offline. To install it on an iPhone or iPad, open it in Safari, tap “Share” and “Add to Home Screen”. On Android and on a computer, use “Install” in the browser menu.
+
+**Android app.** Download [Ebenezer-0.3.4.apk](https://github.com/OpenCharis/ebenezer/releases/download/v0.3.4/Ebenezer-0.3.4.apk) and open it on a phone with Android 8 or later. Android will say that it does not come from a store and ask for permission to install it. You can remove that permission afterwards. The app has no internet permission.
+
+The app and the website keep notes separately. To move them from one to the other, save a backup in “Settings” and restore it in the other.
+
+You can check the download with the [SHA-256 checksums](https://github.com/OpenCharis/ebenezer/releases/download/v0.3.4/SHA256SUMS). This is the certificate fingerprint, which `apksigner verify --print-certs` shows for the APK:
+
+```text
+1a887f1deb9df0ddb750358d8a6f61c3438c33d7b023aed487354aac9891c610
+```
 
 ## Development
 
