@@ -1,0 +1,18 @@
+// One verse for each day. Verbatim from the Reina-Valera 1909 and the Berean Standard Bible, both in the public domain.
+globalThis.EbenezerVerses = [
+  {es: ["En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado.", "Salmo 4:8"], en: ["I will lie down and sleep in peace, for You alone, O LORD, make me dwell in safety.", "Psalm 4:8"]},
+  {es: ["Busqué á Jehová, y él me oyó, y libróme de todos mis temores.", "Salmo 34:4"], en: ["I sought the LORD, and He answered me; He delivered me from all my fears.", "Psalm 34:4"]},
+  {es: ["Cercano está Jehová á todos los que le invocan, á todos los que le invocan de veras.", "Salmo 145:18"], en: ["The LORD is near to all who call on Him, to all who call out to Him in truth.", "Psalm 145:18"]},
+  {es: ["Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá.", "Mateo 7:7"], en: ["Ask, and it will be given to you; seek, and you will find; knock, and the door will be opened to you.", "Matthew 7:7"]},
+  {es: ["Sobrellevad los unos las cargas de los otros; y cumplid así la ley de Cristo.", "Gálatas 6:2"], en: ["Carry one another’s burdens, and in this way you will fulfill the law of Christ.", "Galatians 6:2"]},
+  {es: ["Porque tú, Señor, eres bueno y perdonador, y grande en misericordia para con todos los que te invocan.", "Salmo 86:5"], en: ["For You, O Lord, are kind and forgiving, rich in loving devotion to all who call on You.", "Psalm 86:5"]},
+  {es: ["Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros.", "1 Pedro 5:7"], en: ["Cast all your anxiety on Him, because He cares for you.", "1 Peter 5:7"]},
+  {es: ["Esperé yo á Jehová, esperó mi alma; en su palabra he esperado.", "Salmo 130:5"], en: ["I wait for the LORD; my soul does wait, and in His word I put my hope.", "Psalm 130:5"]},
+  {es: ["Lleguémonos pues confiadamente al trono de la gracia, para alcanzar misericordia, y hallar gracia para el oportuno socorro.", "Hebreos 4:16"], en: ["Let us then approach the throne of grace with confidence, so that we may receive mercy and find grace to help us in our time of need.", "Hebrews 4:16"]},
+  {es: ["Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar.", "Mateo 11:28"], en: ["Come to Me, all you who are weary and burdened, and I will give you rest.", "Matthew 11:28"]},
+  {es: ["Orad sin cesar.", "1 Tesalonicenses 5:17"], en: ["Pray without ceasing.", "1 Thessalonians 5:17"]},
+  {es: ["Echa sobre Jehová tu carga, y él te sustentará; no dejará para siempre caído al justo.", "Salmo 55:22"], en: ["Cast your burden upon the LORD and He will sustain you; He will never let the righteous be shaken.", "Psalm 55:22"]},
+  {es: ["Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias.", "Filipenses 4:6"], en: ["Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God.", "Philippians 4:6"]},
+  {es: ["Confesaos vuestras faltas unos á otros, y rogad los unos por los otros, para que seáis sanos; la oración del justo, obrando eficazmente, puede mucho.", "Santiago 5:16"], en: ["Therefore confess your sins to each other and pray for each other so that you may be healed. The prayer of a righteous man has great power to prevail.", "James 5:16"]},
+  {es: ["Y esta es la confianza que tenemos en él, que si demandáremos alguna cosa conforme á su voluntad, él nos oye.", "1 Juan 5:14"], en: ["And this is the confidence that we have before Him: If we ask anything according to His will, He hears us.", "1 John 5:14"]}
+];

@@ -1,0 +1,30 @@
+.DS_Store
+node_modules/
+
+# Distributions go to GitHub Releases
+output/
+*.apk
+*.aab
+*.idsig
+
+# Never commit credentials or signing material
+.env*
+*.p12
+*.pfx
+*.pem
+*.jks
+*.keystore
+*.key
+*keystore.properties
+local.properties
+.gradle/
+.idea/
+**/build/
+
+# Working notes and release steps of the maintainers
+PLAN*.md
+BETA*.md
+GUIA*.md
+FIRMA*.md
+options/
+tools/sign.mjs
