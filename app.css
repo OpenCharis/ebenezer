@@ -1,0 +1,198 @@
+/* White paper, heavy black type and one color for each person, with a circle that fills when you pray.
+   At night the paper turns black and the colors stay. */
+@font-face{font-family:Inter;src:url(fonts/Inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#ffffff;--ink:#17171c;--soft:#55555f;--line:#e4e4e9;--edge:#85858f;--wash:#f0f0f3;--danger:#b3261e;--inked:#3a3a42;--veil:#ffffff8c;--on:#ffffff;--toast:#17171c;--focus:var(--ink);--pill:27px;--field:16px;
+  --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);--side:20px;--max:1000px}
+.tone-0{--tone:#ffd95e;--deep:#ffc31f}.tone-1{--tone:#b3daff;--deep:#85c1ff}.tone-2{--tone:#ffbfab;--deep:#ff9f85}.tone-3{--tone:#c3eab4;--deep:#98d981}.tone-4{--tone:#dccfff;--deep:#c0aaff}.tone-5{--tone:#ffc9e1;--deep:#ffa0cb}
+[data-theme=dark]{color-scheme:dark;--bg:#121216;--ink:#f4f4f7;--soft:#aeaebb;--line:#2d2d35;--edge:#7c7c8a;--wash:#27272f;--danger:#ff9385;--on:#17171c;--toast:#34343e}
+[data-theme=dark] .tone-0{--tone:#f2c94e;--deep:#e0ad1f}[data-theme=dark] .tone-1{--tone:#9ccaf4;--deep:#74aee6}[data-theme=dark] .tone-2{--tone:#f2ad97;--deep:#e68e75}[data-theme=dark] .tone-3{--tone:#abd99a;--deep:#84c26d}[data-theme=dark] .tone-4{--tone:#cabbf6;--deep:#ac97ec}[data-theme=dark] .tone-5{--tone:#f2b4d0;--deep:#e68bb5}
+[data-theme=dark] #sheet{--bg:#1e1e25}
+/* A person's color always carries dark words. */
+:is(.card,.memory,.head,.names li,[data-view=pray])[class*=tone]{--ink:#17171c;--soft:var(--inked);--on:#ffffff;color:var(--ink)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 17px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+:is(h1,h2,p,ul,blockquote){margin:0;padding:0;list-style:none}
+h1,h2{font-weight:780;letter-spacing:-.042em;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:38px}h1:focus{outline:none}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;text-align:inherit}button:disabled{opacity:.5;cursor:default}
+:is(a,button){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.card:focus-visible{outline-color:var(--focus)}
+svg{width:22px;height:22px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+time{display:block;font-size:14.5px;font-weight:500;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wide{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--side)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.row.start{justify-content:flex-start;flex-wrap:wrap;gap:10px 12px}
+.head .wide{padding-block:calc(14px + var(--top)) 14px}
+.head .row>div{min-width:0}.head .row:not(:has(h1))+h1:not(.name){margin-top:14px}.head .row:has(h1){align-items:flex-start}
+.date{font-size:15.5px;font-weight:500;color:var(--soft);margin-bottom:3px}
+.lead{color:var(--soft);margin-top:6px;max-width:46ch;text-wrap:pretty}
+.round{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--wash);color:var(--ink)}
+.main{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 24px;border-radius:var(--pill);background:var(--ink);color:var(--on);font-weight:620;white-space:nowrap}
+.main.small{min-height:46px;padding:0 17px;font-size:16px}.main.small svg{width:18px;height:18px}.main.grave{background:var(--danger)}
+.second{min-height:46px;padding:0 18px;border-radius:var(--pill);background:var(--wash);font-weight:600;font-size:16px}
+.text{min-height:44px;min-width:44px;font-weight:580;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}.text.danger{color:var(--danger)}
+.more{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:16px}.more svg{width:18px;height:18px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));align-items:start}
+/* The circle: small in the corner of a card, large in the page, whole once you have prayed. */
+:is(.card,.who){position:relative;isolation:isolate;overflow:hidden;background:var(--tone)}:is(.card,.who)::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--deep);clip-path:circle(var(--r) at var(--x) var(--y))}:is(.card,.who).full::before{clip-path:circle(150% at var(--x) var(--y))}
+.card{--r:82px;--x:calc(100% - 34px);--y:calc(100% - 6px);display:flex;gap:13px;min-height:118px;padding:18px 20px 19px 22px;border-radius:30px}.card>div{flex:1;min-width:0}.card h2{font-size:31px;line-height:1.04;width:fit-content;max-width:100%}
+.card p{color:var(--inked);font-size:16.5px;line-height:1.4;margin-top:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tag,.card .tag{display:block;width:fit-content;margin-top:10px;padding:3px 11px;border-radius:12px;background:var(--veil);color:var(--ink);font-size:13.5px;font-weight:600}
+.do{flex:none;display:grid;place-items:center;width:34px;height:34px;margin:0 -4px 0 0;border-radius:50%}.full .do{background:var(--ink);color:var(--on)}.full .do svg{width:17px;height:17px;stroke-width:2.8}
+.card:not(:has(p)){min-height:80px;align-items:center;--r:64px}.card.full:not(:has(p)){min-height:72px;padding-block:15px}
+.verse{padding:38px 0 6px}.verse p{font-size:22px;font-weight:560;line-height:1.38;letter-spacing:-.02em;max-width:34ch;text-wrap:pretty}.verse footer{font-size:14px;color:var(--soft);margin-top:7px}
+.aside{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 14px;padding-top:8px;max-width:400px}.aside :is(p,.text){font-size:15px}.aside p{color:var(--soft)}.empty{padding:10px 0}.empty .main{margin-top:16px;width:fit-content}
+.none{color:var(--soft);padding:8px 0}
+.tools{display:flex;gap:10px;padding:0 var(--side) 16px}.search{flex:1;min-width:0;position:relative}.search svg{position:absolute;left:13px;top:12px;color:var(--soft)}
+.search input{width:100%;height:46px;padding:0 12px 0 43px;border:1.5px solid var(--edge);border-radius:var(--field);background:var(--bg);appearance:none;-webkit-appearance:none;font-size:16px}
+/* The person's color reaches the phone's own status bar through the body. */
+body[class*=tone]{background:var(--tone)}body[class*=tone] main{background:var(--bg);min-height:100dvh}
+body.full{background:var(--deep)}.head[class*=tone] .round,[data-view=pray][class*=tone] .round{background:var(--veil)}.who{--r:clamp(120px,34vw,210px);--x:calc(100% - 34px);--y:calc(100% - 10px);border-radius:0 0 34px 34px}.who .wide{padding-bottom:26px}.who+.wide{padding-top:20px}.who+.wide>*,.block{max-width:700px}
+.section{font-size:24px}.name{font-size:60px;line-height:1.04;letter-spacing:-.045em;word-spacing:.07em;margin-top:34px;width:fit-content;max-width:100%}.name.long{font-size:40px}
+.did{margin-top:16px;min-height:54px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px}.did>span{display:flex;align-items:center;gap:9px;font-weight:620}
+/* Notes hang from a line, the latest one larger. */
+.notes{max-width:700px;padding-top:4px}.notes li{position:relative;padding:0 0 20px 26px}.notes li::before{content:'';position:absolute;left:5px;top:16px;bottom:-16px;width:2px;background:var(--line)}.notes li:last-child::before{display:none}.notes li::after{content:'';position:absolute;left:0;top:11px;width:12px;height:12px;border-radius:50%;background:var(--dot,var(--line))}.notes li:first-child::after{background:var(--deep)}
+.notes li button{display:block;width:100%;min-height:44px}.notes time{padding-top:6px}.notes p{font-size:17px;white-space:pre-line;margin-top:2px}.notes li:first-child p{font-size:21px;font-weight:560;line-height:1.35;letter-spacing:-.015em}
+.memories{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.memory{background:var(--tone);border-radius:30px;padding:14px 22px 8px}.memory h2 a{display:flex;align-items:center;min-height:44px;font-size:29px}
+.memory :is(.then,.now){position:relative;padding:6px 0 14px 26px}.memory :is(.then,.now)::after{content:'';position:absolute;left:0;top:10px;width:12px;height:12px;border-radius:50%;background:var(--ink)}.memory .then::after{background:var(--tone);box-shadow:inset 0 0 0 2.5px var(--ink)}.memory .then::before{content:'';position:absolute;left:5px;top:24px;bottom:-8px;width:2px;background:var(--ink);opacity:.35}.memory .now p{font-weight:580}
+/* Settings: short groups of rows. */
+.groups{display:grid;gap:26px;max-width:600px;padding-top:10px}.group h2{font-size:15px;font-weight:620;letter-spacing:-.01em;color:var(--soft);margin:0 0 8px 6px}.rows{background:var(--wash);border-radius:24px;overflow:hidden}.rows>:not([hidden])~:not(.pick,[hidden]){border-top:1px solid var(--line)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 18px}.line span,.rows .toggle label{font-weight:580}.line small,.rows .toggle .hint{display:block;font-size:14.5px;font-weight:400;line-height:1.35;color:var(--soft);margin-top:1px!important}.line svg{width:19px;height:19px;color:var(--soft)}.line.danger{color:var(--danger)}.line.danger svg{display:none}.line:focus-visible{outline-offset:-4px;border-radius:24px}
+.line input[type=time]{height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:14px;background:var(--bg);min-width:112px}.rows .toggle{padding:10px 18px;min-height:60px}.rows .toggle:first-child{border:0}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:6px}.pick+.pick{padding-top:0}.pick :is(a,button){min-height:46px;padding:0 6px;display:grid;place-items:center;border-radius:18px;font-weight:600;font-size:16px}.pick :is([aria-current],[aria-pressed=true]){background:var(--ink);color:var(--on)}
+.foot{font-size:14.5px;color:var(--soft);padding:0 6px}a.text{display:inline-flex;align-items:center}.plain+.foot{padding:0;margin-top:20px}.plain{display:grid;gap:22px;max-width:600px;padding-top:12px}.plain h2{font-size:21px;margin-bottom:6px}.plain p{color:var(--soft)}
+[data-view=pray]{display:flex;flex-direction:column}[data-view=pray] main{flex:none;display:flex;flex-direction:column;height:100dvh}
+/* Long notes scroll by themselves, so the button is always in sight. */
+.calmly .notes{flex:0 1 auto;min-height:min(150px,30dvh);overflow:auto;overscroll-behavior:contain;padding-bottom:24px;mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}.head.calm{flex:none}.calmly{flex:1;display:flex;flex-direction:column}
+[data-view=pray][class*=tone]{--bg:var(--tone);--line:#17171c26;--dot:#17171c59;color:var(--ink);background:var(--tone)}[data-view=pray].full{background:var(--tone)}[data-view=pray] main{position:relative;isolation:isolate}[data-view=pray] .notes li:first-child::after{background:var(--ink)}
+.breath{position:absolute;z-index:-1;inset:0;overflow:hidden}.breath::before{content:'';position:absolute;right:-26vmin;bottom:-12vmin;width:104vmin;height:104vmin;border-radius:50%;background:var(--deep)}
+.names{display:flex;flex-wrap:wrap;gap:8px}.names li{padding:10px 18px;border-radius:24px;background:var(--deep);font-weight:650;font-size:18px}
+.calm h1{margin-top:34px}.calm .wide{padding-bottom:26px}.calmly{padding-top:12px;min-height:0}.calmly>*{flex:none}.deck{margin-top:auto;padding-top:10px;padding-bottom:calc(14px + var(--bottom))}.deck .main{width:100%}.deck .row{padding:6px 4px 0}
+
+/* Room to scroll the last control clear of a message. */
+main{padding-bottom:calc(96px + var(--bottom))}body:has(.deck) main{padding-bottom:0}
+/* Text scrolls behind this strip, not behind the phone's clock. */
+body::before{content:'';position:fixed;z-index:2;inset:0 0 auto;height:var(--top);background:var(--bg)}body[class*=tone]::before{background:var(--tone)}body.full:not([data-view=pray])::before{background:var(--deep)}
+#tabs{position:fixed;z-index:2;background:var(--bg);display:grid}#tabs:empty{display:none}#tabs::before{content:'';background:var(--wash)}
+#tabs a{display:grid;place-items:center;align-content:center;gap:7px;font-size:12.5px;font-weight:580;line-height:1.2;color:var(--soft)}#tabs a[aria-current]{color:var(--ink);font-weight:750}#tabs a[aria-current] svg{stroke-width:2.7}
+#toast{position:fixed;z-index:3;left:16px;right:16px;bottom:calc(20px + var(--bottom));display:grid;place-items:center;pointer-events:none}body:has(.deck) #toast{bottom:calc(136px + var(--bottom))}
+#toast div{pointer-events:auto;background:var(--toast);color:#fff;border-radius:16px;min-height:52px;padding:6px 20px;display:flex;align-items:center;gap:18px;font-size:16px;line-height:1.3;box-shadow:0 6px 24px #0003}#toast span{padding-block:6px}#toast button{min-height:44px;font-weight:650;color:#ffd34d;flex:none}
+
+/* --fold is where the visible page ends, above any keyboard. The sheet stands on it. */
+#sheet{position:fixed;inset:var(--fold,100dvh) 0 auto;translate:0 -100%;width:100%;max-width:none;max-height:calc(var(--visible,100dvh) - 16px);margin:0;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 120px 0 var(--bg),0 240px 0 var(--bg)}
+#sheet::backdrop{background:#0e1016a6}#sheet form{padding:22px var(--side) calc(16px + var(--bottom))}#sheet h2{font-size:26px}#sheet h2:focus{outline:none}#sheet form>p{color:var(--soft);margin-top:8px}
+#sheet :is(input:not([type=checkbox]),textarea){display:block;width:100%;margin-top:14px;border:1.5px solid var(--edge);border-radius:var(--field);background:var(--bg);padding:12px 14px;font-size:18px;line-height:1.45;resize:none}
+#sheet :is(input,textarea):focus-visible{outline:3px solid color-mix(in srgb,var(--ink) 35%,transparent);outline-offset:0;border-color:var(--ink)}#sheet [aria-invalid]{border-color:var(--danger)}
+#sheet .hint{font-size:14.5px;color:var(--soft);margin-top:8px}#sheet .error{color:var(--danger);font-weight:580;font-size:15.5px}#sheet .error:empty{display:none}#sheet .error+.text{margin-top:4px}
+#sheet footer{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:8px 0;border-top:1px solid var(--line)}#sheet .error+.toggle{border:0;margin-top:8px}.toggle label{display:block;font-weight:580}.toggle .hint{margin:1px 0 0!important}
+.toggle input{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:44px;margin:0;background:none;cursor:pointer;position:relative}.toggle input::before{content:'';position:absolute;inset:6px 0;border-radius:16px;background:var(--edge)}.toggle input::after{content:'';position:absolute;inset:9px auto 9px 3px;width:26px;border-radius:50%;background:var(--on)}.toggle input:checked::before{background:var(--ink)}.toggle input:checked::after{inset:9px 3px 9px auto}
+body:has(#sheet[open]){overflow:hidden}@media(max-width:699px){body:has(#sheet[open]){background:var(--bg)}}noscript p{padding:24px}
+
+/* Phones held upright: tabs below, and what comes next waits above them, within reach of the thumb. Cards slide under it. */
+@media(max-width:559.98px),(max-width:699.98px) and (min-height:480.02px){
+  .tabbed main{padding-bottom:calc(100px + var(--bottom))}body:not(.tabbed) #tabs,#tabs :is(.brand,.gear){display:none}.tabbed #toast{bottom:calc(74px + var(--bottom))}
+  #tabs{inset:auto 0 0;padding:0 max(0px,calc(50% - 260px)) var(--bottom);border-top:1px solid var(--line);grid-template-columns:repeat(3,1fr)}#tabs::before{grid-area:1/1;clip-path:inset(7px calc(50% - 31px) 25px round 16px);transform:translateX(calc(var(--at)*100%))}#tabs a{height:64px;position:relative;grid-area:1/1}#tabs a:nth-of-type(2){grid-column:2}#tabs a:nth-of-type(3){grid-column:3}
+  [data-view=today] main{display:flex;flex-direction:column;min-height:100dvh;padding-bottom:calc(65px + var(--bottom))}[data-view=today] main>.wide{padding-bottom:16px}
+  [data-view=today] .cards{grid-template-columns:1fr}.aside{max-width:none}
+  .dock{order:1;z-index:1;margin-top:auto;padding:2px var(--side) 14px}body:has(.dock) #toast{bottom:calc(150px + var(--bottom))}
+}
+@media(max-width:699.98px) and (min-height:480.02px){.dock{position:sticky;bottom:calc(65px + var(--bottom));padding-top:22px;background:linear-gradient(transparent,var(--bg) 20px)}}
+
+/* Tablets, computers and phones on their side: the menu goes to the left and everything grows to fill the screen. */
+@media(min-width:700px),(min-width:560px) and (max-height:480px){
+  :root{--side:30px;--rail:88px;--max:1480px;--gap:16px}h1{font-size:clamp(42px,3.6vw,60px)}h1:not(.name){padding-bottom:2px}
+  body:not([data-view=pray]){padding-left:calc(var(--rail) + var(--left))}.wide{padding-right:calc(var(--side) + var(--right))}.head .wide{padding-block:calc(34px + var(--top)) 22px}.row>.gear,[data-view=settings] .head .row{display:none}[data-view=settings] .head h1{margin:0!important}
+  main{min-height:100dvh;padding-bottom:calc(40px + var(--bottom))}body[class*=tone]:not([data-view=pray]){background:var(--bg)}body[class*=tone]:not([data-view=pray])::before{background:var(--bg)}
+  #tabs{inset:0 auto 0 0;width:calc(var(--rail) + var(--left));padding:calc(18px + var(--top)) 0 calc(14px + var(--bottom)) var(--left);border-right:1px solid var(--line);grid-template-rows:auto repeat(3,auto) 1fr auto;overflow:auto;scrollbar-width:none}
+  #tabs::before{grid-area:2/1;clip-path:inset(6px calc(50% - 31px) 30px round 16px);transform:translateY(calc(var(--at)*100%))}#tabs a{position:relative;grid-column:1;height:72px}#tabs a:nth-of-type(1){grid-row:2}#tabs a:nth-of-type(2){grid-row:3}#tabs a:nth-of-type(3){grid-row:4}#tabs .gear{grid-row:6;background:none}
+  :is([data-view=settings],[data-view=reading]) #tabs::before{grid-row:6;transform:none}
+  .brand{display:grid;place-items:center;margin-bottom:16px;font-size:0}.brand i{width:42px;height:42px;border-radius:11px;background:linear-gradient(#ffd34d 0 0) 50% 9px/23px 7px,linear-gradient(#a8d5ff 0 0) 9.5px 50%/16px 7px,linear-gradient(#ffb39c 0 0) 50% 26px/23px 7px,#17171c;background-repeat:no-repeat}
+  #toast{left:calc(var(--rail) + var(--left) + 16px);bottom:calc(28px + var(--bottom))}[data-view=pray] #toast{left:16px}
+  #sheet{top:calc(var(--fold,100dvh) - var(--visible,100dvh)/2);translate:0 -50%;margin-inline:auto;width:min(540px,calc(100% - 40px));border-radius:30px;box-shadow:none}#sheet form{padding:30px 30px 24px}#sheet h2{font-size:30px}
+
+  /* The title and what you can do share the first line. */
+  :is([data-view=today],[data-view=people]) main{display:grid;grid-template:auto 1fr/minmax(0,1fr)}:is([data-view=today],[data-view=people]) .head{grid-area:1/1}:is([data-view=today],[data-view=people]) main>.wide{grid-row:2}
+  :is(.dock,.tools){grid-area:1/1;align-self:end;justify-self:center;z-index:1;width:100%;max-width:var(--max);padding:0 calc(var(--side) + var(--right)) 24px;display:flex;justify-content:flex-end;gap:12px;pointer-events:none}:is(.dock,.tools)>*{pointer-events:auto}
+  .dock .main{padding:0 34px}main:has(.dock) .head .row{padding-right:210px}.search{flex:0 1 300px}.tools{padding-left:calc(var(--side) + 250px)}:is(.search input,.tools .main.small){height:54px;border-radius:27px}.search input{padding-left:48px}.search svg{left:17px;top:16px}.tools .main.small{padding:0 24px}
+
+  /* Today fills the screen with its people, side by side or one above another. */
+  [data-view=today] main>.wide{display:flex;flex-direction:column}[data-view=today] .cards{flex:1;display:flex;flex-wrap:wrap;gap:var(--gap);align-items:stretch}[data-view=today] .cards li{flex:1 1 100%;display:flex;min-height:150px;container-type:inline-size}[data-view=today] .cards:has(li:nth-child(5)) li{flex-basis:40%}[data-view=today] .cards:not(:has(li:nth-child(4))){max-height:1000px}
+  [data-view=today] li .card.card{width:100%;min-height:0;padding:28px 26px 28px 30px;border-radius:38px;align-items:flex-start;--r:clamp(110px,21vmin,260px);--x:calc(100% - 56px);--y:calc(100% - 8px)}[data-view=today] .card h2{font-size:34px;font-size:clamp(25px,11cqi,46px)}[data-view=today] .card p:not(.tag){font-size:20px;margin-top:12px;max-width:30ch;-webkit-line-clamp:4}
+  [data-view=today] .main~.verse,[data-view=today] main:has(.verse) .cards{flex:none}[data-view=today] main:has(.verse) li{min-height:130px}.aside{justify-content:flex-start;gap:0 18px;max-width:none;padding-top:14px}.verse{padding:44px 0 10px}.verse p{font-size:clamp(25px,2.3vw,36px);line-height:1.3}.verse footer{font-size:16px;margin-top:12px}
+
+  :is([data-view=people],[data-view=memories]) :is(.cards,.memories){gap:var(--gap);grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));align-items:stretch}[data-view=people] .cards li{display:grid}[data-view=people] li .card.card{min-height:164px;padding:24px 22px 24px 26px;border-radius:34px;align-items:flex-start;--r:104px}[data-view=people] .card h2{font-size:34px}[data-view=people] .card p:not(.tag){font-size:17.5px;-webkit-line-clamp:3}
+  .memory{display:flex;flex-direction:column;border-radius:34px;padding:20px 26px 12px}.memory h2 a{font-size:32px}.memory p{font-size:18px}.memory .text{margin-top:auto;align-self:flex-start}.lead{font-size:19px;margin-top:8px}
+
+  /* A person: their color, rounded like a card, and the notes after it. */
+  [data-view=person] main{max-width:var(--max);margin-inline:auto}.who{--r:clamp(150px,30vmin,300px);--x:calc(100% - 70px);border-radius:40px;margin:calc(20px + var(--top)) calc(20px + var(--right)) 0 20px}.who .wide{padding:22px 24px 34px 30px}.who .row{margin-left:-8px}.name{font-size:clamp(64px,6.6vw,104px)}.name.long{font-size:clamp(44px,4.2vw,68px)}.who+.wide{padding-left:50px;padding-top:30px}.section{font-size:30px}
+  .did{margin-top:22px}.did .main{padding:0 30px}.notes p{font-size:18.5px}.notes li{padding-bottom:26px}.notes li:first-child p{font-size:25px}.who+.wide .row{margin-bottom:10px;max-width:none}.more{min-height:50px;padding:0 20px 0 16px;border-radius:25px;background:var(--wash)}
+
+  .groups,.plain{max-width:none;padding-top:0}.plain{gap:34px 56px}.plain h2{font-size:25px;margin-bottom:8px}.plain p{font-size:18px;max-width:52ch}
+
+  /* Praying: one block in the middle of the color, with its button right under the words. */
+  [data-view=pray] .wide{padding-left:calc(var(--side) + var(--left))}[data-view=pray] main{--max:1160px;justify-content:center;padding-block:calc(84px + var(--top)) calc(40px + var(--bottom))!important}.calm .wide{padding-block:0 8px}.calm .row{position:absolute;top:calc(26px + var(--top));left:calc(30px + var(--left))}.calm h1{margin-top:0}[data-view=pray] .name{font-size:clamp(84px,9.4vw,156px)}[data-view=pray] .name.long{font-size:clamp(56px,6.4vw,104px)}
+  .calmly{flex:0 1 auto;padding-top:22px}.calmly .notes{max-width:620px}[data-view=pray] .notes li:first-child p{font-size:28px}.deck{margin-top:14px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px}.verse+.deck{margin-top:30px}.deck .main{width:auto;min-width:240px;min-height:60px;border-radius:30px}.deck .row{padding:0;gap:26px}.names li{font-size:22px;padding:13px 24px;border-radius:30px}
+  .breath::before{right:-34vmin;bottom:-32vmin}@media(orientation:landscape){.breath::before{right:-20vmin;bottom:-18vmin;width:100vmin;height:100vmin}}
+  /* Here the sections sit one above another, and the page moves the same way. */
+  [data-way=right]{--go:0 22px}[data-way=left]{--go:0 -22px}
+}
+/* Room for the words of the menu and for two or three columns. */
+@media(min-width:1100px) and (min-height:480.02px){
+  :root{--side:44px;--rail:236px;--gap:20px}
+  #tabs{padding-inline:calc(16px + var(--left)) 16px;padding-top:calc(30px + var(--top))}#tabs::before{clip-path:inset(3px 0 round 20px)}#tabs a{display:flex;justify-content:flex-start;gap:14px;height:58px;padding:0 18px;font-size:17px;font-weight:600}
+  .brand{display:flex;gap:12px;font-size:21px;font-weight:760;letter-spacing:-.035em;padding-left:9px;margin-bottom:26px}.head .wide{padding-block:calc(44px + var(--top)) 26px}:is(.dock,.tools){padding-bottom:28px}
+}
+@media(min-width:960px) and (min-height:480.02px){.groups{display:block;columns:2;column-gap:32px}.groups>*{break-inside:avoid;margin-bottom:30px}.plain{grid-template-columns:1fr 1fr}}
+@media(min-width:900px) and (orientation:landscape),(min-width:560px) and (max-height:480px){
+  [data-view=today] .cards li{flex-basis:30%;min-height:190px}[data-view=today] .cards:has(li:nth-child(4):last-child) li{flex-basis:40%}[data-view=today] .cards:not(:has(li:nth-child(4))){max-height:860px}[data-view=today] li .card.card{--r:clamp(90px,26vmin,270px)}[data-view=today] .card p:not(.tag){-webkit-line-clamp:5}
+  [data-view=person] main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;padding-bottom:0}.who{position:sticky;top:calc(20px + var(--top));min-height:calc(100dvh - 40px - var(--top) - var(--bottom));margin-right:0;--r:clamp(110px,44vmin,420px);--x:calc(100% - 90px);--y:calc(100% - 20px)}.who+.wide{padding:calc(40px + var(--top)) calc(var(--side) + var(--right)) 90px var(--side)}
+}
+/* Large monitors: the same pages, larger. */
+@media(min-width:2000px) and (min-height:900px){
+  :root{--rail:280px;--max:2000px;--side:64px;--gap:28px}body{font-size:19px}h1{font-size:76px}.date{font-size:18px}#tabs a{font-size:19px;height:64px}.brand{font-size:24px}.main{min-height:62px;border-radius:31px}.dock .main,.did .main{padding:0 44px}main:has(.dock) .head .row{padding-right:280px}
+  [data-view=today] .cards:not(:has(li:nth-child(4))){max-height:min(74dvh,1100px)}[data-view=today] li .card.card{padding:40px 36px 40px 42px;border-radius:48px;--r:clamp(90px,26vmin,420px)}[data-view=today] .card h2{font-size:clamp(25px,11cqi,68px)}[data-view=today] .card p:not(.tag){font-size:26px;margin-top:18px}.verse p{font-size:46px}
+  :is([data-view=people],[data-view=memories]) :is(.cards,.memories){grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}[data-view=people] li .card.card{min-height:210px;--r:140px}[data-view=people] .card h2,.memory h2 a{font-size:42px}[data-view=people] .card p:not(.tag),.memory p{font-size:21px}time,.lead{font-size:17px}.lead{font-size:22px}
+  .name{font-size:128px}.name.long{font-size:84px}.who{--r:clamp(110px,44vmin,620px)}.section{font-size:38px}.notes p{font-size:22px}.notes li:first-child p{font-size:32px}.notes,.who+.wide>*{max-width:900px}.plain h2{font-size:30px}.plain p{font-size:21px}.groups{max-width:1500px}
+  [data-view=pray] main{--max:1640px}[data-view=pray] .name{font-size:200px}[data-view=pray] .name.long{font-size:132px}[data-view=pray] .notes li:first-child p{font-size:38px}.calmly .notes{max-width:860px}.names li{font-size:28px}
+}
+/* A phone on its side has very little height. */
+@media(min-width:560px) and (max-height:480px){
+  :root{--side:20px;--rail:76px;--gap:10px}h1{font-size:30px}.head .wide{padding-block:calc(14px + var(--top)) 10px}.brand{display:none}#tabs{padding-block:calc(6px + var(--top)) calc(6px + var(--bottom))}#tabs a{height:62px;gap:5px}#tabs::before{clip-path:inset(4px calc(50% - 28px) 24px round 14px)}:is(.dock,.tools){padding-bottom:8px}.main,:is(.search input,.tools .main.small){min-height:46px;height:46px}.search svg{top:12px}.date{font-size:14px;margin:0}main{padding-bottom:calc(16px + var(--bottom))}.lead{font-size:16px;margin-top:2px}
+  [data-view=today] .cards li{flex-basis:max(170px,30%);min-height:120px}[data-view=today] .cards:not(:has(li:nth-child(4))){max-height:none}[data-view=today] li .card.card{padding:16px 14px 16px 18px;border-radius:28px;--x:calc(100% - 30px)}[data-view=today] .card h2{font-size:25px}[data-view=today] .card p:not(.tag){font-size:16px;margin-top:6px;-webkit-line-clamp:3}.aside{padding-top:4px}.verse{padding:20px 0 6px}.verse p{font-size:22px}
+  main:has(.dock) .head .row{padding-right:170px}.who{margin:calc(10px + var(--top)) 0 10px 10px;top:calc(10px + var(--top));min-height:calc(100dvh - 20px - var(--top) - var(--bottom));border-radius:30px}.who .wide{padding:12px 14px 16px 20px}.who .row{margin-left:-6px}.name{font-size:46px;margin-top:16px}.name.long{font-size:32px}.did{margin-top:12px}.did .main{padding:0 22px}.who+.wide{padding-top:calc(16px + var(--top));padding-bottom:calc(30px + var(--bottom))}.section{font-size:22px}.notes li:first-child p{font-size:20px}.notes p{font-size:17px}
+  [data-view=pray] main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding-block:calc(14px + var(--top)) calc(14px + var(--bottom))!important}[data-view=pray] .head .wide{padding-right:0}.calm .row{top:calc(12px + var(--top));left:calc(14px + var(--left))}[data-view=pray] .name{font-size:58px}[data-view=pray] .name.long{font-size:36px}.calmly{max-height:100%;padding-top:0}.calmly .notes{min-height:90px}[data-view=pray] .notes li:first-child p{font-size:21px}.deck{margin-top:8px}.verse+.deck{margin-top:10px}.deck .main{min-height:48px;min-width:170px}.names li{font-size:17px;padding:8px 16px}
+  #sheet form{padding:16px 20px 14px}#sheet h2{font-size:22px}#sheet textarea{height:96px}
+}
+@media(hover:hover){:is(.main,.second,.round):hover{filter:brightness(.95)}#tabs a:hover,.more:hover{color:var(--ink)}.card:hover:not(.full)::before{clip-path:circle(calc(var(--r)*1.16) at var(--x) var(--y))}:is(.line:is(a,button),.notes li button):hover :is(span,p){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
+
+/* Movement. Nothing here carries meaning, and none of it runs for people who prefer less. */
+.morph,.who{view-transition-name:person}.morph h2,.who h1{view-transition-name:who}#tabs:not(:empty){view-transition-name:tabs}#toast:not(:empty){view-transition-name:toast}
+::view-transition{pointer-events:none;background:var(--bg)}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,1.02,.3,1)}
+::view-transition-group(person){background:var(--morph);border-radius:32px;overflow:clip}
+::view-transition-old(person),::view-transition-new(person){width:100%;height:100%;object-fit:cover;object-position:0 0}::view-transition-old(person){animation-duration:.16s}
+::view-transition-old(who),::view-transition-new(who){width:auto;height:100%}
+::view-transition-old(root){animation:leave .16s both}::view-transition-new(root){animation:come .34s .06s cubic-bezier(.2,.8,.3,1) both}::view-transition-old(tabs):not(:only-child){display:none}
+[data-way=in]{--go:0 22px}[data-way=out]{--go:0 -10px}[data-way=right]{--go:26px 0}[data-way=left]{--go:-26px 0}
+[data-way=next]::view-transition-old(root){animation:away .46s cubic-bezier(.6,0,.2,1) both}[data-way=next]::view-transition-new(root){animation:next .46s cubic-bezier(.6,0,.2,1) both}
+[data-way=open]::view-transition-new(root){animation:open .62s cubic-bezier(.5,0,.2,1) both}[data-way=close]::view-transition-old(root){z-index:1;animation:close .46s cubic-bezier(.5,0,.2,1) both}[data-way=open]::view-transition-old(root),[data-way=close]::view-transition-new(root){animation:none}:is([data-way=open],[data-way=close]) #tabs{view-transition-name:none!important}
+@keyframes open{from{clip-path:circle(0 at var(--door,50% 70%))}to{clip-path:circle(125vmax at var(--door,50% 70%))}}@keyframes close{from{clip-path:circle(125vmax at var(--door,50% 70%))}to{clip-path:circle(0 at var(--door,50% 70%))}}
+@keyframes leave{to{opacity:0}}@keyframes come{from{opacity:0;translate:var(--go)}}@keyframes away{to{translate:-100% 0}}@keyframes next{from{translate:100% 0}}
+@media(prefers-reduced-motion:no-preference){
+  :is(.card,.main,.second,.round,.line,.memory){transition:scale .18s}.card::before{transition:clip-path .4s cubic-bezier(.3,1.3,.5,1)}:is(.card,.main,.second,.round):active{scale:.97}
+  .toggle input::after{transition:inset .2s cubic-bezier(.3,1.4,.5,1)}#tabs::before{transition:transform .36s cubic-bezier(.3,1.25,.4,1)}
+  #sheet[open]{animation:rise .34s cubic-bezier(.2,1.1,.3,1)}#sheet[open]::backdrop{animation:arrive .2s}#toast div{animation:rise .28s cubic-bezier(.2,1.1,.3,1)}
+  /* On opening, the three bars of the icon unfold into today's cards. */
+  .opening .card{animation:unfold .78s cubic-bezier(.5,0,.15,1) both}.opening li:nth-child(2) .card{--cut:calc(100% - 78px);animation-delay:.07s}.opening li:nth-child(n+3) .card{animation-delay:.14s}.opening .card>*{animation:arrive .3s .5s both}.opening :is(.head,.dock,.verse,.aside){animation:arrive .5s .5s both}
+  /* Praying fills the circle, and the check draws itself. */
+  .bloom .who::before{animation:fill .72s cubic-bezier(.45,0,.2,1)}.bloom .did svg path{stroke-dasharray:24;animation:draw .36s .3s both}.bloom .breath::before{animation:flood .72s cubic-bezier(.5,0,.3,1) forwards}
+  .breath::before{animation:breathe 9s ease-in-out infinite}.names li{animation:pop .42s cubic-bezier(.3,1.5,.5,1) both}.names li:nth-child(2){animation-delay:.08s}.names li:nth-child(n+3){animation-delay:.16s}
+  main:not(.still) .notes li{animation:settle .42s cubic-bezier(.2,.8,.3,1) both}main:not(.still) .notes li:nth-child(2){animation-delay:.05s}main:not(.still) .notes li:nth-child(3){animation-delay:.1s}main:not(.still) .notes li:nth-child(n+4){animation-delay:.15s}
+  @keyframes arrive{from{opacity:0}}@keyframes rise{from{transform:translateY(40px);opacity:0}}@keyframes settle{from{opacity:0;transform:translateY(16px)}}@keyframes pop{from{opacity:0;scale:.6}}
+  @keyframes unfold{from,18%{clip-path:inset(calc(50% - 12px) var(--cut,calc(100% - 112px)) calc(50% - 12px) 0 round 10px)}to{clip-path:inset(0 0 0 0 round 30px)}}
+  @keyframes fill{from{clip-path:circle(var(--r) at var(--x) var(--y))}}@keyframes draw{from{stroke-dashoffset:24}}@keyframes breathe{50%{scale:1.1}}@keyframes flood{to{scale:4.6}}
+}
+@media(forced-colors:active){.card,.main,.second,.round,.full .do,.rows,.pick :is([aria-current],[aria-pressed=true]),.toggle input::before,#sheet{border:1px solid}#tabs a[aria-current]{outline:2px solid;outline-offset:-4px}}

@@ -1,0 +1,17 @@
+/* Plain reading pages of the website: privacy and not found. */
+@font-face{font-family:Inter;src:url(fonts/Inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#17171c;--soft:#55555f;--wash:#f0f0f3}
+@media(prefers-color-scheme:dark){:root{--bg:#121216;--ink:#f4f4f7;--soft:#aeaebb;--wash:#27272f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:720px;padding:22px max(20px,env(safe-area-inset-left)) 72px;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:44px}
+header a{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:650;text-decoration:none}
+header a+a{padding-inline:18px;border-radius:22px;background:var(--wash);font-size:15.5px}
+img{width:36px;height:36px;display:block}
+h1,h2{font-weight:780;letter-spacing:-.042em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,8vw,54px);margin-bottom:22px}
+h2{font-size:23px;margin:38px 0 8px}
+p,ul{margin:0 0 12px}ul{padding-left:20px}li{margin-bottom:6px}p,li{color:var(--soft)}strong{color:var(--ink);font-weight:650}
+a{color:inherit;text-underline-offset:3px}main a{color:var(--ink);font-weight:550}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}

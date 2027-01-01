@@ -1,0 +1,21 @@
+Ebenezer · https://github.com/OpenCharis/ebenezer
+© 2026 OpenCharis contributors
+
+Español
+Código propio bajo MIT (LICENSE.txt). Los textos propios se ofrecen bajo CC BY 4.0. Al reutilizarlos, atribuye a Ebenezer de OpenCharis, enlaza la licencia e indica los cambios. Los nombres Charis y Ebenezer, el icono y las ilustraciones quedan fuera. Los materiales de terceros conservan sus condiciones.
+
+English
+Original code under MIT (LICENSE.txt). Original writing is available under CC BY 4.0. Credit Ebenezer by OpenCharis, link to the license and indicate any changes. The names Charis and Ebenezer, the icon and the illustrations are excluded. Third-party materials retain their own terms.
+
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Biblia de dominio público / Public domain Scripture
+Reina-Valera 1909 · https://ebible.org/spaRV1909/copyright.htm
+Berean Standard Bible · https://berean.bible/terms.htm
+
+Tipografía / Typeface
+Inter · SIL Open Font License 1.1 · fonts/Inter-OFL.txt
+
+Solo en la app de Android / Android app only
+AndroidX, Kotlin, kotlinx.coroutines · Apache License 2.0
+https://www.apache.org/licenses/LICENSE-2.0
